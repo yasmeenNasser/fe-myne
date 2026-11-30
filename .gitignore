@@ -37,3 +37,8 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+
+# Environment variables (keep secrets out of git)
+.env
+.env.*
+!.env.example
