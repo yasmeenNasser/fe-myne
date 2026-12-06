@@ -42,3 +42,7 @@ __screenshots__/
 .env
 .env.*
 !.env.example
+
+# AGENTS md
+AGENTS.md
+CLAUDE.md
