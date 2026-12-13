@@ -1,0 +1,47 @@
+/*
+ * Small single-purpose helper classes taken straight from the style guide.
+ * Top layer, so a utility always wins over component and base styles.
+ */
+
+@layer utilities {
+  /* Centered page column: 1200px max with side padding */
+  .container {
+    inline-size: 100%;
+    max-inline-size: calc(var(--container-max) + 2 * var(--container-padding));
+    margin-inline: auto;
+    padding-inline: var(--container-padding);
+  }
+
+  /* The faint 48px background grid */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, var(--color-grid-line) var(--line-thin), transparent var(--line-thin)),
+      linear-gradient(to bottom, var(--color-grid-line) var(--line-thin), transparent var(--line-thin));
+    background-size: var(--grid-size) var(--grid-size);
+  }
+
+  /* Aurora gradient text, e.g. the word "moodboard". Only for highlighted words. */
+  .text-aurora {
+    background-image: var(--gradient-aurora);
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Text for screen readers only: hidden visually but still read aloud */
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Gradient text turns invisible in forced-colors mode, so fall back to plain text. */
+  @media (forced-colors: active) {
+    .text-aurora {
+      background-image: none;
+      color: CanvasText;
+    }
+  }
+}

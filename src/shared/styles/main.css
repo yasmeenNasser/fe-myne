@@ -1,0 +1,13 @@
+/*
+ * Global CSS entry point, imported once in src/app/main.ts.
+ *
+ * Cascade layers (@layer) fix the order in which styles win, regardless of file order:
+ *   reset < tokens < base < components < utilities < (anything unlayered, e.g. feature styles)
+ * So a feature can always override a base component without !important.
+ */
+@layer reset, tokens, base, components, utilities;
+
+@import './reset.css';
+@import './tokens.css';
+@import './base.css';
+@import './utilities.css';

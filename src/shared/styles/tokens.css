@@ -1,0 +1,164 @@
+/*
+ * Design tokens: the ONLY file allowed to contain raw color values (Stylelint enforces this).
+ * Everything else uses var(--token-name). Names say what a token is FOR, not what it looks like,
+ * so the palette can change without renaming anything.
+ *
+ * Theming: dark is the default. Any element with data-theme="light" (usually <html>) switches
+ * its whole subtree to the light palette. data-theme="dark" forces dark inside a light page.
+ */
+
+@layer tokens {
+  /* ─── Theme-independent tokens: fonts, type scale, shape, space, motion ─── */
+  :root {
+    /* Font families. The fallbacks keep the layout close while the web fonts load. */
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /*
+     * Type scale. Display and H2 are "fluid": clamp(min, preferred, max) lets them shrink on
+     * phones and land exactly on the mockup size (68px / 48px) from ~1200px wide upwards.
+     */
+    --text-display: clamp(2.75rem, 2.068rem + 2.909vw, 4.25rem); /* 44px → 68px */
+    --text-h2: clamp(2rem, 1.546rem + 1.939vw, 3rem); /* 32px → 48px */
+    --text-h3: 1.375rem; /* 22px */
+    --text-body-lg: 1.125rem; /* 18px */
+    --text-body: 0.9375rem; /* 15px */
+    --text-body-sm: 0.875rem; /* 14px */
+    --text-label: 0.8125rem; /* 13px */
+    --text-micro: 0.75rem; /* 12px */
+
+    --leading-display: 1.02;
+    --leading-h2: 1.1;
+    --leading-h3: 1.3;
+    --leading-body: 1.6;
+    --leading-label: 1.4;
+
+    --tracking-tight: -0.03em; /* for big Space Grotesk sizes */
+    --tracking-micro: 0.04em; /* uppercase micro text needs a little air */
+
+    /* Radius, by what the shape is used for */
+    --radius-pill: 8px; /* small rectangles like the tool pill */
+    --radius-button: 12px;
+    --radius-card: 20px;
+    --radius-panel: 24px;
+    --radius-cta: 32px;
+    --radius-full: 999px; /* fully round chips and tags */
+
+    /* Spacing. The number is the multiple of 4px, so --space-6 = 24px. */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-10: 40px;
+    --space-12: 48px;
+
+    /* Layout */
+    --container-max: 1200px;
+    --container-padding: clamp(20px, 5vw, 40px);
+    --section-padding-top: clamp(64px, 10vw, 112px);
+    --card-padding: var(--space-6);
+    --grid-size: 48px;
+
+    /* Lines */
+    --line-thin: 1px;
+    --line-thick: 2px;
+
+    /* Accessibility */
+    --hit-target-min: 44px; /* smallest comfortable tap area (WCAG 2.5.5) */
+    --focus-ring-width: 2px;
+    --focus-ring-offset: 2px;
+
+    /* Motion */
+    --duration-fast: 150ms;
+    --duration-base: 250ms;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  /* ─── Dark palette (default) ─── */
+  :root,
+  [data-theme='dark'] {
+    color-scheme: dark; /* tells the browser to draw scrollbars and form controls dark */
+
+    --color-accent: #5eead4; /* brand mint */
+    --color-ai: #67e8f9; /* cyan: only for things the AI does */
+    --color-ai-strong: #67e8f9; /* AI text on a soft AI fill (same as --color-ai in dark) */
+    --color-status: #6ee7b7;
+
+    --color-bg: #0e1615;
+    --color-surface-card: #162220;
+    --color-surface-chip: #1f2e2c;
+    --color-surface-qms: #1f3734;
+    --color-surface-aeon: #212d36;
+
+    --color-border: #2c3f3c;
+    --color-divider: #1d2a28;
+
+    --color-text: #f4f6f6;
+    --color-text-secondary: #d8dedd;
+    --color-text-muted: #acb9b7;
+
+    --color-on-primary: #0e1615; /* text on the near-white primary button */
+    --color-on-ai: #0e1615; /* text on the cyan AI button */
+  }
+
+  /* ─── Light palette ─── */
+  [data-theme='light'] {
+    color-scheme: light;
+
+    --color-accent: #0f766e;
+    --color-ai: #0e7490;
+    --color-ai-strong: #155e75; /* darker so AI text on a soft AI fill passes WCAG AA */
+    --color-status: #059669;
+
+    --color-bg: #f2f8f7;
+    --color-surface-card: #fff;
+    --color-surface-chip: #e8f2f1;
+    --color-surface-qms: #e0f0ef;
+    --color-surface-aeon: #dfe8f1;
+
+    --color-border: #d8e4e3;
+    --color-divider: #e1eae9;
+
+    --color-text: #172120;
+    --color-text-secondary: #374342;
+    --color-text-muted: #596967;
+
+    --color-on-primary: #f2f8f7;
+    --color-on-ai: #fff;
+  }
+
+  /*
+   * ─── Derived tokens ───
+   * Built from the palette above, so they follow whichever theme is active.
+   * They are declared on every [data-theme] element (not only :root) on purpose:
+   * a CSS variable that uses var() is worked out where it is declared, so declaring it
+   * only on :root would freeze it to the root theme inside a nested light/dark panel.
+   */
+  :root,
+  [data-theme] {
+    --color-accent-soft: color-mix(in srgb, var(--color-accent) 18%, transparent);
+    --color-ai-soft: color-mix(in srgb, var(--color-ai) 18%, transparent);
+    --color-grid-line: color-mix(in srgb, var(--color-border) 35%, transparent);
+    --color-focus-ring: var(--color-accent);
+
+    --gradient-aurora: linear-gradient(90deg, var(--color-accent), var(--color-ai));
+
+    --shadow-glow-accent: 0 0 48px var(--color-accent-soft);
+    --shadow-glow-ai: 0 0 48px var(--color-ai-soft);
+  }
+
+  /* Respect people who ask their OS for less motion: transitions become instant. */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --duration-fast: 0ms;
+      --duration-base: 0ms;
+    }
+  }
+}
