@@ -148,6 +148,9 @@
     --color-grid-line: color-mix(in srgb, var(--color-border) 35%, transparent);
     --color-focus-ring: var(--color-accent);
 
+    /* The mint dot in the myne logo: #5eead4 on dark, #0f766e on light (same as the accent). */
+    --brand-dot: var(--color-accent);
+
     --gradient-aurora: linear-gradient(90deg, var(--color-accent), var(--color-ai));
 
     --shadow-glow-accent: 0 0 48px var(--color-accent-soft);

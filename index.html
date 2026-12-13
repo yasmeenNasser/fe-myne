@@ -1,11 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="dark">
   <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="/favicon.ico">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <!-- Browsers that understand SVG icons use the first one; older ones fall back to the PNG. -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+    <!-- The icon iOS uses when someone adds the site to their home screen -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Colors the browser's address bar on mobile to match the dark page background -->
+    <meta name="theme-color" content="#0E1615" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Lets the browser draw scrollbars and form controls in the right theme from the start -->
-    <meta name="color-scheme" content="dark light">
+    <meta name="color-scheme" content="dark light" />
     <title>myne.</title>
     <!-- Sets data-theme before the page draws, so there's no flash of the wrong theme -->
     <script src="/theme-init.js"></script>

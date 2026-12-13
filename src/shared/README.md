@@ -2,11 +2,12 @@
 
 Reusable code that is not tied to any single feature. `shared/` never imports from `features/`.
 
-| Folder         | What lives here                                                                                                        |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `styles/`      | Design tokens (`tokens.css`), reset, base element styles, utilities, fonts. `main.css` is the entry point.             |
-| `composables/` | Generic logic, e.g. `useTheme()` for dark/light.                                                                       |
-| `components/`  | Base UI: `BaseButton`, `BaseChip`, `BaseTag`, `BaseSectionLabel`. Import them from `@/shared/components`.               |
+| Folder              | What lives here                                                                                            |
+| ------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `styles/`           | Design tokens (`tokens.css`), reset, base element styles, utilities, fonts. `main.css` is the entry point. |
+| `composables/`      | Generic logic, e.g. `useTheme()` for dark/light.                                                           |
+| `components/`       | Base UI: `BaseButton`, `BaseChip`, `BaseTag`, `BaseSectionLabel`. Import them from `@/shared/components`.  |
+| `components/brand/` | The logo: `MyneMark` (icon only, `thinking` prop for the AI pulse) and `MyneLogo` (mark + "myne.").        |
 
 ## Rules for styles
 
