@@ -46,3 +46,6 @@ __screenshots__/
 # AGENTS md
 AGENTS.md
 CLAUDE.md
+
+# One-time GitHub setup script (issues, labels, milestones)
+create-issues.sh

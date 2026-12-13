@@ -1,13 +1,17 @@
 <!DOCTYPE html>
-<html lang="">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8">
     <link rel="icon" href="/favicon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vite App</title>
+    <!-- Lets the browser draw scrollbars and form controls in the right theme from the start -->
+    <meta name="color-scheme" content="dark light">
+    <title>myne.</title>
+    <!-- Sets data-theme before the page draws, so there's no flash of the wrong theme -->
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="/src/app/main.ts"></script>
   </body>
 </html>
