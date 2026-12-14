@@ -11,7 +11,7 @@ import ShapeAndSpace from './components/ShapeAndSpace.vue'
 import ThemePanel from './components/ThemePanel.vue'
 import TypeScale from './components/TypeScale.vue'
 
-const { theme, toggleTheme, isFollowingSystem, followSystem } = useTheme()
+const { theme, toggleTheme } = useTheme()
 const themes: Theme[] = ['dark', 'light']
 </script>
 
@@ -27,9 +27,6 @@ const themes: Theme[] = ['dark', 'light']
       <div class="design-system__controls">
         <BaseButton variant="secondary" @click="toggleTheme">
           Switch page to {{ theme === 'dark' ? 'light' : 'dark' }}
-        </BaseButton>
-        <BaseButton v-if="!isFollowingSystem" variant="secondary" @click="followSystem">
-          Follow system
         </BaseButton>
       </div>
     </header>

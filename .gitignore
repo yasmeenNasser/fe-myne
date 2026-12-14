@@ -49,3 +49,6 @@ CLAUDE.md
 
 # One-time GitHub setup script (issues, labels, milestones)
 create-issues.sh
+
+# Learning resources
+/docs/learning/*

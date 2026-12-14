@@ -1,23 +1,25 @@
 // useTheme: read and change the dark/light theme from any component.
-// The choice is saved in localStorage; with no saved choice we follow the OS setting.
-// public/theme-init.js applies the same logic before Vue starts, to avoid a flash of the wrong theme.
+// First-time visitors get DARK (we deliberately ignore the OS setting). Once someone picks a
+// theme, it's saved in localStorage and reused on the next visit.
+// public/theme-init.js applies the same rule before Vue starts, to avoid a flash of the wrong theme.
 
 import { computed, ref, watch, type ComputedRef } from 'vue'
+import { THEME_STORAGE_KEY } from '@/shared/config/site'
 
 export type Theme = 'dark' | 'light'
 
-// Keep in sync with public/theme-init.js
-export const THEME_STORAGE_KEY = 'myne-theme'
+const DEFAULT_THEME: Theme = 'dark'
 
-const LIGHT_SCHEME_QUERY = '(prefers-color-scheme: light)'
+/** Must be at least --duration-theme (200ms) so the fade can finish before the class is removed. */
+const THEME_FADE_MS = 250
+const THEME_TRANSITION_CLASS = 'theme-transition'
 
-// These live OUTSIDE the function on purpose: every component that calls useTheme()
+// This lives OUTSIDE the function on purpose: every component that calls useTheme()
 // shares the same state (like a tiny Pinia store), so a toggle in the header
 // updates every other place that reads the theme.
-const savedTheme = ref<Theme | null>(null)
-const systemTheme = ref<Theme>('dark')
-const theme = computed<Theme>(() => savedTheme.value ?? systemTheme.value)
+const theme = ref<Theme>(DEFAULT_THEME)
 let isInitialized = false
+let fadeTimer: ReturnType<typeof setTimeout> | undefined
 
 function isTheme(value: unknown): value is Theme {
   return value === 'dark' || value === 'light'
@@ -33,32 +35,27 @@ function readSavedTheme(): Theme | null {
   }
 }
 
-function writeSavedTheme(value: Theme | null): void {
+function writeSavedTheme(value: Theme): void {
   try {
-    if (value === null) {
-      localStorage.removeItem(THEME_STORAGE_KEY)
-    } else {
-      localStorage.setItem(THEME_STORAGE_KEY, value)
-    }
+    localStorage.setItem(THEME_STORAGE_KEY, value)
   } catch {
     // Storage unavailable: the theme still works for this visit, it just isn't remembered.
   }
+}
+
+// Turns on the color fade from base.css for a moment, then turns it off again.
+function fadeColorsBriefly(): void {
+  const root = document.documentElement
+  root.classList.add(THEME_TRANSITION_CLASS)
+  clearTimeout(fadeTimer)
+  fadeTimer = setTimeout(() => root.classList.remove(THEME_TRANSITION_CLASS), THEME_FADE_MS)
 }
 
 function initialize(): void {
   if (isInitialized) return
   isInitialized = true
 
-  savedTheme.value = readSavedTheme()
-
-  // matchMedia lets us read (and listen to) the OS dark/light setting.
-  const lightSchemeQuery = window.matchMedia?.(LIGHT_SCHEME_QUERY)
-  if (lightSchemeQuery) {
-    systemTheme.value = lightSchemeQuery.matches ? 'light' : 'dark'
-    lightSchemeQuery.addEventListener('change', (event) => {
-      systemTheme.value = event.matches ? 'light' : 'dark'
-    })
-  }
+  theme.value = readSavedTheme() ?? DEFAULT_THEME
 
   // The single place that writes to the DOM: whenever the theme changes, update <html>.
   watch(
@@ -73,19 +70,17 @@ function initialize(): void {
 export interface UseThemeReturn {
   /** The theme currently shown. */
   theme: ComputedRef<Theme>
-  /** True when no choice is saved and we follow the OS setting. */
-  isFollowingSystem: ComputedRef<boolean>
   setTheme: (value: Theme) => void
   toggleTheme: () => void
-  /** Forget the saved choice and go back to the OS setting. */
-  followSystem: () => void
 }
 
 export function useTheme(): UseThemeReturn {
   initialize()
 
   function setTheme(value: Theme): void {
-    savedTheme.value = value
+    if (value === theme.value) return
+    fadeColorsBriefly()
+    theme.value = value
     writeSavedTheme(value)
   }
 
@@ -93,16 +88,10 @@ export function useTheme(): UseThemeReturn {
     setTheme(theme.value === 'dark' ? 'light' : 'dark')
   }
 
-  function followSystem(): void {
-    savedTheme.value = null
-    writeSavedTheme(null)
-  }
-
   return {
-    theme,
-    isFollowingSystem: computed(() => savedTheme.value === null),
+    // computed() makes it read-only for callers: they must use setTheme/toggleTheme.
+    theme: computed(() => theme.value),
     setTheme,
     toggleTheme,
-    followSystem,
   }
 }

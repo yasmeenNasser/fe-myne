@@ -16,4 +16,6 @@ const app = createApp(App)
 app.use(createPinia())
 app.use(router)
 
-app.mount('#app')
+// Wait for the first route to resolve before showing anything, so App.vue already knows
+// whether to draw the app shell (and a /#hash link can scroll straight to its section).
+router.isReady().then(() => app.mount('#app'))

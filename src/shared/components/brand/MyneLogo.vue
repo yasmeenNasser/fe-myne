@@ -4,7 +4,7 @@
 -->
 <script setup lang="ts">
 import { computed } from 'vue'
-import MyneMark from './MyneMark.vue'
+// import MyneMark from './MyneMark.vue'
 
 export type LogoSize = 'sm' | 'md' | 'lg'
 
@@ -23,7 +23,7 @@ const current = computed(() => SIZES[props.size])
 <template>
   <span class="myne-logo" :style="{ fontSize: current.text }">
     <!-- label="" hides the mark from screen readers: the visible word already says "myne". -->
-    <MyneMark :size="current.mark" label="" />
+    <!-- <MyneMark :size="current.mark" label="" /> -->
     <span class="myne-logo__word">myne<span class="myne-logo__period">.</span></span>
   </span>
 </template>

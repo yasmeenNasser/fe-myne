@@ -4,6 +4,31 @@
  */
 
 @layer base {
+  /*
+   * Anything you can jump to with a #hash stops just below the sticky header instead of under it.
+   * Used by in-page links, the browser's own anchor jumps and the router's scrollBehavior.
+   */
+  [id] {
+    scroll-margin-top: var(--header-h);
+  }
+
+  /*
+   * Theme fade: useTheme() adds this class to <html> for a moment while switching theme, so
+   * colors fade instead of snapping. It's only on during the switch, so normal hovers stay fast.
+   * --duration-theme is 0ms with reduced motion, so the switch is then instant.
+   */
+  .theme-transition,
+  .theme-transition *,
+  .theme-transition *::before,
+  .theme-transition *::after {
+    transition:
+      background-color var(--duration-theme) var(--ease-standard),
+      border-color var(--duration-theme) var(--ease-standard),
+      color var(--duration-theme) var(--ease-standard),
+      fill var(--duration-theme) var(--ease-standard),
+      stroke var(--duration-theme) var(--ease-standard) !important;
+  }
+
   body {
     background-color: var(--color-bg);
     color: var(--color-text);
