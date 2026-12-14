@@ -66,6 +66,19 @@
     --card-padding: var(--space-6);
     --grid-size: 48px;
 
+    /* App shell */
+    --header-h: 64px; /* sticky header height on mobile; 72px from 768px up (see below) */
+
+    /* Desktop chat panel: about 1/3 of the screen, 480px at 1440 wide */
+    --chat-panel-w: clamp(360px, 33.333vw, 480px);
+    --askbar-h: 72px; /* mobile floating ask bar, used to pad the page so it never covers text */
+
+    /* Stacking order (z-index), lowest to highest, so overlays never fight each other */
+    --z-askbar: 10;
+    --z-header: 20; /* above the AskBar, because the mobile menu opens inside the header */
+    --z-scrim: 30;
+    --z-chat: 40;
+
     /* Lines */
     --line-thin: 1px;
     --line-thick: 2px;
@@ -78,7 +91,15 @@
     /* Motion */
     --duration-fast: 150ms;
     --duration-base: 250ms;
+    --duration-theme: 200ms; /* color fade when switching dark/light */
     --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  /* Desktop header is taller, as in the mockups. 768px = MOBILE_BREAKPOINT_PX in shared/config/site.ts */
+  @media (width >= 768px) {
+    :root {
+      --header-h: 72px;
+    }
   }
 
   /* ─── Dark palette (default) ─── */
@@ -148,6 +169,12 @@
     --color-grid-line: color-mix(in srgb, var(--color-border) 35%, transparent);
     --color-focus-ring: var(--color-accent);
 
+    /* Dims the page behind the chat panel. Built from the page color, so it works in both themes. */
+    --color-scrim: color-mix(in srgb, var(--color-bg) 65%, transparent);
+
+    /* Header background once the page has scrolled: see-through, so the blur behind it shows. */
+    --color-header-scrolled: color-mix(in srgb, var(--color-bg) 80%, transparent);
+
     /* The mint dot in the myne logo: #5eead4 on dark, #0f766e on light (same as the accent). */
     --brand-dot: var(--color-accent);
 
@@ -162,6 +189,7 @@
     :root {
       --duration-fast: 0ms;
       --duration-base: 0ms;
+      --duration-theme: 0ms;
     }
   }
 }

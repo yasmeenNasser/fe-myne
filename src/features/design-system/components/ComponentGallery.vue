@@ -9,6 +9,7 @@ import {
   MyneLogo,
   MyneMark,
 } from '@/shared/components'
+import { CHAT_CTA_LABEL } from '@/shared/config/site'
 
 const markSizes = [48, 32, 24, 16, 12]
 const selectedChip = ref('What are your skills?')
@@ -32,7 +33,7 @@ const suggestions = ['What are your skills?', 'Tell me about QMS', 'Are you avai
     <div class="gallery__row">
       <BaseButton variant="primary">See my work</BaseButton>
       <BaseButton variant="secondary">Get in touch</BaseButton>
-      <BaseButton variant="ai">Ask myne AI</BaseButton>
+      <BaseButton variant="ai">{{ CHAT_CTA_LABEL }}</BaseButton>
     </div>
 
     <div class="gallery__row">

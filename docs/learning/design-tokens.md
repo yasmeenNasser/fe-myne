@@ -18,8 +18,8 @@ Components never write `#5eead4`. They write `var(--color-accent)`. To change th
 
 - `:root` holds the dark palette (the default).
 - `[data-theme='light']` overrides the same token names with light values.
-- `useTheme()` (in `src/shared/composables/`) sets `data-theme` on `<html>`, saves your choice in localStorage, and otherwise follows the OS setting.
-- `public/theme-init.js` runs before the page draws, so you never see a flash of the wrong theme.
+- `useTheme()` (in `src/shared/composables/`) sets `data-theme` on `<html>` and saves your choice in localStorage. First-time visitors get dark; the OS setting is deliberately ignored.
+- `public/theme-init.js` runs before the page draws, so you never see a flash of the wrong theme. It repeats the storage key from `src/shared/config/site.ts`; a test fails if they differ.
 
 Because the selector is an attribute, it works on **any** element. The `/design-system` page uses that to show both themes at once.
 
