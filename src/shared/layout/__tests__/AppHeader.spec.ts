@@ -4,7 +4,6 @@ import { createPinia, setActivePinia } from 'pinia'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { CHAT_CTA_LABEL, NAV_LINKS } from '@/shared/config/site'
 import AppHeader from '../AppHeader.vue'
-import { useChatPanelStore } from '../chatPanelStore'
 
 let wrapper: VueWrapper | undefined
 
@@ -21,7 +20,11 @@ async function mountHeader() {
   const pinia = createPinia()
   setActivePinia(pinia)
   // attachTo: focus only works on elements that are in the document.
-  wrapper = mount(AppHeader, { global: { plugins: [router, pinia] }, attachTo: document.body })
+  wrapper = mount(AppHeader, {
+    props: { isChatOpen: false },
+    global: { plugins: [router, pinia] },
+    attachTo: document.body,
+  })
   return { header: wrapper, router }
 }
 
@@ -95,12 +98,14 @@ describe('AppHeader', () => {
     expect(menuButton(header).attributes('aria-expanded')).toBe('false')
   })
 
-  it('opens the chat and hides its own chat button while open', async () => {
+  it('asks to open the chat, and hides its chat button while the chat is open', async () => {
     const { header } = await mountHeader()
 
     await header.get('.app-header__chat').trigger('click')
+    expect(header.emitted('openChat')).toHaveLength(1)
 
-    expect(useChatPanelStore().isChatOpen).toBe(true)
+    // App.vue opens the chat and passes the new state back down.
+    await header.setProps({ isChatOpen: true })
     expect(header.get('.app-header__chat').isVisible()).toBe(false)
   })
 

@@ -1,16 +1,16 @@
 <!--
   HeroAskCard: the "Ask about Yasmeen" preview card on the right of the hero (desktop only).
   Chips swap the sample question and answer. Typing a question and sending it opens the real
-  chat panel with that question (via the shared chat store). No API calls happen here.
+  chat panel and sends that question (via the chat feature's store). No API calls happen here.
 -->
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { BaseChip, BaseTag, MyneMark } from '@/shared/components'
-import { useChatPanelStore } from '@/shared/layout'
+import { useChatStore } from '@/features/chat'
 import { HERO_CONTENT } from '../heroContent'
 
 const content = HERO_CONTENT.askCard
-const chat = useChatPanelStore()
+const chat = useChatStore()
 
 // Which sample is shown. We store the index (not the object) so the chip and the bubbles
 // can never disagree about which one is selected.

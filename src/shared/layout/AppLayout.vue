@@ -1,13 +1,23 @@
 <!--
-  AppLayout: the frame around every normal page: skip link, header, main content, footer,
-  plus the mobile AskBar and the chat panel. App.vue wraps the router's page in it.
+  AppLayout: the frame around every normal page: skip link, header, main content, footer.
+  App.vue wraps the router's page in it, and fills the #chat slot with the chat feature
+  (AskBar + ChatPanel). The chat is passed in, not imported, because shared/ never imports
+  from features/.
 -->
 <script setup lang="ts">
 import { ref } from 'vue'
 import AppFooter from './AppFooter.vue'
 import AppHeader from './AppHeader.vue'
-import AskBar from './AskBar.vue'
-import ChatPanel from './ChatPanel.vue'
+
+defineProps<{
+  /** Passed on to the header, which hides its chat button while the chat is open. */
+  isChatOpen: boolean
+}>()
+
+const emit = defineEmits<{
+  /** The header's "Ask Myne AI" button was clicked. */
+  openChat: []
+}>()
 
 const mainRef = ref<HTMLElement | null>(null)
 
@@ -25,7 +35,7 @@ function skipToContent(): void {
       Skip to content
     </a>
 
-    <AppHeader />
+    <AppHeader :is-chat-open="isChatOpen" @open-chat="emit('openChat')" />
 
     <!-- tabindex="-1": can receive focus from the skip link, but isn't a Tab stop. -->
     <main id="main" ref="mainRef" tabindex="-1" class="app-layout__main">
@@ -33,8 +43,8 @@ function skipToContent(): void {
     </main>
 
     <AppFooter />
-    <AskBar />
-    <ChatPanel />
+    <!-- The chat UI (mobile AskBar + panel), provided by App.vue. -->
+    <slot name="chat" />
   </div>
 </template>
 
