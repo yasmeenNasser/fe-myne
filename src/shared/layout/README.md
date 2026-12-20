@@ -11,7 +11,7 @@ The app shell: the frame drawn around every normal page. `App.vue` wraps the rou
 | `AppFooter.vue`      | Credits + tech stack. Year is computed.                                                      |
 | `AskBar.vue`         | Mobile floating bar that opens the chat.                                                     |
 | `ChatPanel.vue`      | Desktop right panel / mobile bottom sheet. **Placeholder**: the chat UI is a separate issue. |
-| `chatPanelStore.ts`  | Pinia store: `isChatOpen`, `openChat()`, `closeChat()`.                                      |
+| `chatPanelStore.ts`  | Pinia store: `isChatOpen`, `pendingQuestion`, `openChat(question?)`, `closeChat()`.          |
 
 **Breakpoint:** 768px (`MOBILE_BREAKPOINT_PX` in `shared/config/site.ts`). CSS media queries can't read variables, so `@media (width >= 768px)` repeats the number in these files.
 
@@ -23,5 +23,6 @@ Open the chat from anywhere (including a feature):
 import { useChatPanelStore } from '@/shared/layout'
 
 const chat = useChatPanelStore()
-chat.openChat()
+chat.openChat() // just open it
+chat.openChat('Where does she work now?') // open it with a first question
 ```

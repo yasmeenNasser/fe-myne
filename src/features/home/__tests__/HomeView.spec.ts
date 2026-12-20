@@ -1,11 +1,23 @@
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { createPinia } from 'pinia'
+import { createMemoryHistory, createRouter } from 'vue-router'
 import { NAV_LINKS } from '@/shared/config/site'
 import HomeView from '../HomeView.vue'
 
+// The hero needs Pinia (chat store) and the router (its buttons are RouterLinks),
+// so every mount gets both, like in the real app.
+function mountHome() {
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path: '/', component: HomeView }],
+  })
+  return mount(HomeView, { global: { plugins: [createPinia(), router] } })
+}
+
 describe('HomeView', () => {
   it('has a section for every nav link, so no link points at nothing', () => {
-    const wrapper = mount(HomeView)
+    const wrapper = mountHome()
 
     for (const link of NAV_LINKS) {
       expect(wrapper.find(link.hash).exists(), `missing section ${link.hash}`).toBe(true)
@@ -13,11 +25,25 @@ describe('HomeView', () => {
   })
 
   it('lays out the sections in mockup order with their labels', () => {
-    const wrapper = mount(HomeView)
+    const wrapper = mountHome()
     const ids = wrapper.findAll('section[id]').map((section) => section.attributes('id'))
 
     expect(ids).toEqual(['top', 'work', 'experience', 'toolkit', 'contact'])
     expect(wrapper.text()).toContain('01 · Selected work')
     expect(wrapper.text()).toContain('04 · Contact')
+  })
+
+  it('has exactly one h1, inside the hero', () => {
+    const wrapper = mountHome()
+
+    expect(wrapper.findAll('h1')).toHaveLength(1)
+    expect(wrapper.find('#top h1').exists()).toBe(true)
+  })
+
+  it('hero buttons point at the work and contact sections', () => {
+    const wrapper = mountHome()
+    const hrefs = wrapper.findAll('#top a').map((link) => link.attributes('href'))
+
+    expect(hrefs).toEqual(['/#work', '/#contact'])
   })
 })
