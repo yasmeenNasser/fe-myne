@@ -1,9 +1,8 @@
 <!--
-  ChatPanel: the space where the AI chat will live. Rendered by AppLayout.
+  ChatPanel: the AI chat. App.vue renders it inside AppLayout's #chat slot.
   Desktop: a panel on the right (--chat-panel-w); the page stays visible on the left, dimmed.
   Mobile:  a bottom sheet that slides up and covers almost the whole screen.
-  PLACEHOLDER for now: only the header and a close button. Messages, input, suggestions and
-  sources come with the chat feature.
+  Inside: header, ChatMessageList (messages, "Thinking…", errors) and ChatInput.
 -->
 <script setup lang="ts">
 import { ref, toRef } from 'vue'
@@ -11,9 +10,11 @@ import { MyneMark } from '@/shared/components'
 import { useFocusTrap } from '@/shared/composables/useFocusTrap'
 import { useScrollLock } from '@/shared/composables/useScrollLock'
 import { CHAT_ASKBAR_TITLE } from '@/shared/config/site'
-import { useChatPanelStore } from './chatPanelStore'
+import { useChatStore } from '../store'
+import ChatInput from './ChatInput.vue'
+import ChatMessageList from './ChatMessageList.vue'
 
-const chat = useChatPanelStore()
+const chat = useChatStore()
 const isOpen = toRef(chat, 'isChatOpen')
 
 const panelRef = ref<HTMLElement | null>(null)
@@ -48,7 +49,8 @@ useScrollLock(isOpen)
 
       <header class="chat-panel__header">
         <span class="chat-panel__avatar" aria-hidden="true">
-          <MyneMark :size="22" label="" />
+          <!-- The dot pulses while the AI is writing an answer. -->
+          <MyneMark :size="22" :thinking="chat.isSending" label="" />
         </span>
         <h2 id="chat-panel-title" class="chat-panel__title">{{ CHAT_ASKBAR_TITLE }}</h2>
 
@@ -74,13 +76,14 @@ useScrollLock(isOpen)
         </button>
       </header>
 
-      <div class="chat-panel__placeholder">
-        <!-- Shows the handed-over question, so we can see the hero → chat handoff working. -->
-        <p v-if="chat.pendingQuestion" class="chat-panel__pending">
-          You asked: “{{ chat.pendingQuestion }}”
-        </p>
-        <p>Placeholder: the chat UI is built in a separate issue.</p>
-      </div>
+      <ChatMessageList
+        :messages="chat.messages"
+        :is-sending="chat.isSending"
+        :error="chat.error"
+        @ask="chat.send"
+        @retry="chat.retry"
+      />
+      <ChatInput :is-sending="chat.isSending" @send="chat.send" />
     </section>
   </Transition>
 </template>
@@ -163,25 +166,6 @@ useScrollLock(isOpen)
 /* Only one accessible name at a time: the desktop label is removed on mobile. */
 .chat-panel__close-desktop-label {
   display: none;
-}
-
-.chat-panel__placeholder {
-  display: grid;
-  flex: 1;
-  place-items: center;
-  margin: var(--space-6);
-  padding: var(--space-6);
-  border: var(--line-thin) dashed var(--color-border);
-  border-radius: var(--radius-card);
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  text-align: center;
-}
-
-.chat-panel__pending {
-  margin-block-end: var(--space-3);
-  color: var(--color-text);
 }
 
 /* ─── Desktop: right-hand panel. 768px = MOBILE_BREAKPOINT_PX in shared/config/site.ts ─── */

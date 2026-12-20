@@ -1,8 +1,8 @@
 // The hero's Ask card: chips swap the sample Q&A, and sending hands the question to the chat store.
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import { useChatPanelStore } from '@/shared/layout'
+import { useChatStore } from '@/features/chat'
 import HeroAskCard from '../components/HeroAskCard.vue'
 import { HERO_CONTENT } from '../heroContent'
 
@@ -12,7 +12,11 @@ function mountCard() {
   const pinia = createPinia()
   setActivePinia(pinia)
   const wrapper = mount(HeroAskCard, { global: { plugins: [pinia] } })
-  return { wrapper, chat: useChatPanelStore() }
+  const chat = useChatStore()
+  // Replace openChat with a spy: we only check the card hands the question over. Sending it
+  // (and calling the backend) is the chat feature's job, tested there.
+  const openChat = vi.spyOn(chat, 'openChat').mockImplementation(() => {})
+  return { wrapper, openChat }
 }
 
 describe('HeroAskCard', () => {
@@ -47,23 +51,22 @@ describe('HeroAskCard', () => {
   })
 
   it('does nothing when the input is empty or only spaces', async () => {
-    const { wrapper, chat } = mountCard()
+    const { wrapper, openChat } = mountCard()
 
     await wrapper.get('input').setValue('   ')
     await wrapper.get('form').trigger('submit')
 
-    expect(chat.isChatOpen).toBe(false)
+    expect(openChat).not.toHaveBeenCalled()
   })
 
   it('opens the chat with the typed question and clears the input', async () => {
-    const { wrapper, chat } = mountCard()
+    const { wrapper, openChat } = mountCard()
     const input = wrapper.get('input')
 
     await input.setValue('  Does she know RAG?  ')
     await wrapper.get('form').trigger('submit')
 
-    expect(chat.isChatOpen).toBe(true)
-    expect(chat.pendingQuestion).toBe('Does she know RAG?')
+    expect(openChat).toHaveBeenCalledWith('Does she know RAG?')
     expect((input.element as HTMLInputElement).value).toBe('')
   })
 

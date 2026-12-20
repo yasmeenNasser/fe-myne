@@ -10,9 +10,9 @@ import {
   CHAT_ASKBAR_TITLE,
   CHAT_EXAMPLE_QUESTION,
 } from '@/shared/config/site'
-import { useChatPanelStore } from './chatPanelStore'
+import { useChatStore } from '../store'
 
-const chat = useChatPanelStore()
+const chat = useChatStore()
 </script>
 
 <template>

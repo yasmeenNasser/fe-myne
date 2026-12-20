@@ -8,7 +8,8 @@ Reusable code that is not tied to any single feature. `shared/` never imports fr
 | `composables/`      | Generic logic: `useTheme()`, `useActiveSection()`, `useFocusTrap()`, `useScrollLock()`.                    |
 | `components/`       | Base UI: `BaseButton`, `BaseChip`, `BaseTag`, `BaseSectionLabel`. Import them from `@/shared/components`.  |
 | `components/brand/` | The logo: `MyneMark` (icon only, `thinking` prop for the AI pulse) and `MyneLogo` (mark + "myne.").        |
-| `layout/`           | The app shell: `AppLayout` (header, footer, AskBar, chat panel) and `useChatPanelStore`. See its README.   |
+| `layout/`           | The app shell: `AppLayout` (header, footer, a `#chat` slot for the chat feature). See its README.          |
+| `api/`              | The HTTP client: `get()`, `post()` and `ApiError`. Features call it from their own `api.ts`.               |
 | `config/`           | `site.ts`: nav links, button labels, storage keys, breakpoint. Copy lives here, not in components.         |
 | `utils/`            | Small helpers: `scroll.ts` (header height, reduced motion, scroll to a section), `date.ts` (`yearsSince`). |
 
@@ -23,14 +24,12 @@ Reusable code that is not tied to any single feature. `shared/` never imports fr
 import { BaseButton } from '@/shared/components'
 import { useTheme } from '@/shared/composables/useTheme'
 import { CHAT_CTA_LABEL } from '@/shared/config/site'
-import { useChatPanelStore } from '@/shared/layout'
 
 const { theme, toggleTheme } = useTheme()
-const { openChat } = useChatPanelStore()
 </script>
 
 <template>
-  <BaseButton variant="ai" @click="openChat">{{ CHAT_CTA_LABEL }}</BaseButton>
+  <BaseButton variant="ai">{{ CHAT_CTA_LABEL }}</BaseButton>
   <BaseButton variant="secondary" @click="toggleTheme">Theme: {{ theme }}</BaseButton>
 </template>
 ```

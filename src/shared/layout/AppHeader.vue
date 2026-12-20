@@ -2,6 +2,8 @@
   AppHeader: the sticky bar at the top of every page. Rendered by AppLayout.
   Desktop: logo · nav links · theme toggle · "Ask Myne AI" pill.
   Mobile (under 768px): logo · ☰ button, which opens MobileMenu.
+  The chat lives in features/chat, which shared/ may not import. So the header only gets told
+  whether the chat is open (prop) and asks to open it (event); App.vue does the actual opening.
 -->
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
@@ -12,12 +14,20 @@ import { useFocusTrap } from '@/shared/composables/useFocusTrap'
 import { useScrollLock } from '@/shared/composables/useScrollLock'
 import { CHAT_CTA_LABEL, MOBILE_BREAKPOINT_PX, NAV_LINKS, type NavLink } from '@/shared/config/site'
 import { scrollToSection } from '@/shared/utils/scroll'
-import { useChatPanelStore } from './chatPanelStore'
 import MobileMenu from './MobileMenu.vue'
 import ThemeToggle from './ThemeToggle.vue'
 
+const props = defineProps<{
+  /** Hides the "Ask Myne AI" pill while the chat panel is open. */
+  isChatOpen: boolean
+}>()
+
+const emit = defineEmits<{
+  /** The "Ask Myne AI" pill was clicked. */
+  openChat: []
+}>()
+
 const route = useRoute()
-const chat = useChatPanelStore()
 
 // ─── Active link: which section is on screen ───
 const sectionIds = NAV_LINKS.map((link) => link.hash.slice(1))
@@ -124,10 +134,10 @@ onBeforeUnmount(() => {
         <ThemeToggle />
         <!-- v-show (not v-if) keeps the button in the page, so focus can return to it on close. -->
         <BaseButton
-          v-show="!chat.isChatOpen"
+          v-show="!props.isChatOpen"
           variant="ai"
           class="app-header__chat"
-          @click="chat.openChat()"
+          @click="emit('openChat')"
         >
           <MyneMark :size="16" label="" />
           {{ CHAT_CTA_LABEL }}

@@ -1,4 +1,3 @@
-// Public front door of the app shell. App.vue imports AppLayout; features that need to open
-// or close the chat (e.g. a future "Ask Myne AI" button in the contact card) import the store.
+// Public front door of the app shell. App.vue imports AppLayout.
+// The chat (store, panel, AskBar) lives in features/chat; App.vue plugs it into AppLayout.
 export { default as AppLayout } from './AppLayout.vue'
-export { useChatPanelStore } from './chatPanelStore'
