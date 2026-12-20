@@ -30,6 +30,8 @@ describe('HomeView', () => {
 
     expect(ids).toEqual(['top', 'work', 'experience', 'toolkit', 'contact'])
     expect(wrapper.text()).toContain('01 · Selected work')
+    expect(wrapper.text()).toContain('02 · Experience')
+    expect(wrapper.text()).toContain('03 · Toolkit')
     expect(wrapper.text()).toContain('04 · Contact')
   })
 
