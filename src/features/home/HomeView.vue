@@ -1,11 +1,14 @@
 <!--
   HomeView: the one-page portfolio at "/". Sections in mockup order:
   hero (#top) → stats strip → #work → #experience → #toolkit → #contact.
-  PLACEHOLDER: every block here is an empty shell; the real content comes in later issues.
+  The hero (features/hero) and the stats strip are real. PLACEHOLDER: the other blocks are empty shells for now;
+  their real content comes in later issues.
   The section ids must match NAV_LINKS in shared/config/site.ts (a test checks this).
 -->
 <script setup lang="ts">
+import { HeroSection } from '@/features/hero'
 import PlaceholderSection from './components/PlaceholderSection.vue'
+import StatsStrip from './components/StatsStrip.vue'
 
 interface HomeSection {
   id: string
@@ -31,42 +34,13 @@ const SECTIONS: HomeSection[] = [
 
 <template>
   <div class="home">
-    <!-- Hero (placeholder). id="top" is where the logo link goes. -->
-    <section id="top" class="home__hero container" aria-labelledby="hero-heading">
-      <h1 id="hero-heading">Hi, I’m Yasmeen.</h1>
-      <div class="home__placeholder">Placeholder: hero</div>
-    </section>
+    <!-- Hero: <section id="top">, where the logo link goes. Holds the page's only <h1>. -->
+    <HeroSection />
 
-    <!-- Stats strip (placeholder). No id: it's not a nav target. -->
-    <div class="home__stats container">
-      <div class="home__placeholder">Placeholder: stats strip</div>
-    </div>
+    <!-- Stats strip: four quick facts. No id: it's not a nav target. -->
+    <StatsStrip />
 
     <PlaceholderSection v-for="section in SECTIONS" :key="section.id" v-bind="section" />
   </div>
 </template>
 
-<style scoped>
-.home__hero {
-  display: grid;
-  gap: var(--space-6);
-  min-block-size: 60vh;
-  padding-block: var(--section-padding-top);
-}
-
-.home__stats {
-  padding-block: var(--space-6);
-}
-
-.home__placeholder {
-  display: grid;
-  place-items: center;
-  min-block-size: var(--space-12);
-  padding: var(--space-6);
-  border: var(--line-thin) dashed var(--color-border);
-  border-radius: var(--radius-card);
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-}
-</style>

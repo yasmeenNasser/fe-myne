@@ -75,6 +75,10 @@ useScrollLock(isOpen)
       </header>
 
       <div class="chat-panel__placeholder">
+        <!-- Shows the handed-over question, so we can see the hero → chat handoff working. -->
+        <p v-if="chat.pendingQuestion" class="chat-panel__pending">
+          You asked: “{{ chat.pendingQuestion }}”
+        </p>
         <p>Placeholder: the chat UI is built in a separate issue.</p>
       </div>
     </section>
@@ -173,6 +177,11 @@ useScrollLock(isOpen)
   font-family: var(--font-mono);
   font-size: var(--text-label);
   text-align: center;
+}
+
+.chat-panel__pending {
+  margin-block-end: var(--space-3);
+  color: var(--color-text);
 }
 
 /* ─── Desktop: right-hand panel. 768px = MOBILE_BREAKPOINT_PX in shared/config/site.ts ─── */

@@ -38,6 +38,21 @@ describe('chat shell', () => {
     expect(chat.isChatOpen).toBe(false)
   })
 
+  it('openChat(question) keeps the question until the chat closes; plain openChat() has none', async () => {
+    const { panel, chat } = mountShell()
+
+    chat.openChat('  Where does she work now?  ')
+    await flushPromises()
+    expect(chat.pendingQuestion).toBe('Where does she work now?')
+    expect(panel.text()).toContain('You asked: “Where does she work now?”')
+
+    chat.closeChat()
+    expect(chat.pendingQuestion).toBeNull()
+
+    chat.openChat()
+    expect(chat.pendingQuestion).toBeNull()
+  })
+
   it('AskBar shows the example question and opens the panel, then hides', async () => {
     const { askBar, panel } = mountShell()
     expect(askBar.text()).toContain(`“${CHAT_EXAMPLE_QUESTION}”`)

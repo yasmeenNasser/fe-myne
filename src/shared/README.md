@@ -10,7 +10,7 @@ Reusable code that is not tied to any single feature. `shared/` never imports fr
 | `components/brand/` | The logo: `MyneMark` (icon only, `thinking` prop for the AI pulse) and `MyneLogo` (mark + "myne.").        |
 | `layout/`           | The app shell: `AppLayout` (header, footer, AskBar, chat panel) and `useChatPanelStore`. See its README.   |
 | `config/`           | `site.ts`: nav links, button labels, storage keys, breakpoint. Copy lives here, not in components.         |
-| `utils/`            | Small helpers, e.g. `scroll.ts` (header height, reduced motion, scroll to a section).                      |
+| `utils/`            | Small helpers: `scroll.ts` (header height, reduced motion, scroll to a section), `date.ts` (`yearsSince`). |
 
 ## Rules for styles
 
