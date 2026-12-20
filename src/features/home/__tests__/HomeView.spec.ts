@@ -40,6 +40,20 @@ describe('HomeView', () => {
     expect(wrapper.find('#top h1').exists()).toBe(true)
   })
 
+  it('shows the stats strip as a list of 4 value/label pairs, outside any nav section', () => {
+    const wrapper = mountHome()
+    const strip = wrapper.find('dl.stats__list')
+
+    expect(strip.exists()).toBe(true)
+    expect(strip.findAll('dt')).toHaveLength(4)
+    expect(strip.findAll('dd')).toHaveLength(4)
+    expect(strip.text()).toContain('2 companies')
+    // Not a nav target: neither the strip nor anything around it gets an id.
+    expect(strip.element.closest('[id]')).toBeNull()
+    // Only "Gen AI" gets the gradient.
+    expect(strip.findAll('.text-aurora').map((value) => value.text())).toEqual(['Gen AI'])
+  })
+
   it('hero buttons point at the work and contact sections', () => {
     const wrapper = mountHome()
     const hrefs = wrapper.findAll('#top a').map((link) => link.attributes('href'))
